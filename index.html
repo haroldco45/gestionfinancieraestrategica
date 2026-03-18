@@ -3,127 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora Estratégica - Finanzas al Punto</title>
+    <title>Estrategia en Acción - Vibras Positivas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        .card { background: white; padding: 20px; border-radius: 12px; shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        input { border: 1px solid #ddd; padding: 8px; border-radius: 6px; width: 100%; margin-top: 4px; }
-        label { font-weight: 600; font-size: 0.9rem; color: #374151; }
+        .card { background: white; padding: 24px; border-radius: 16px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); border: 1px solid #f3f4f6; }
+        input, select { border: 1px solid #d1d5db; padding: 12px; border-radius: 10px; width: 100%; margin-top: 8px; font-weight: 700; color: #111827; }
+        label { font-weight: 800; font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+        .badge { padding: 4px 10px; border-radius: 6px; font-size: 0.65rem; font-weight: 900; margin-left: 10px; vertical-align: middle; }
     </style>
 </head>
-<body class="bg-gray-50 font-sans text-gray-900">
+<body class="bg-slate-50 font-sans text-slate-900">
 
-    <nav class="bg-blue-900 text-white p-6 shadow-lg text-center">
-        <h1 class="text-2xl font-bold uppercase tracking-widest">Estrategia en Acción: Simulador Financiero</h1>
-        <p class="text-sm opacity-80">Basado en la metodología de Flujo de Caja Libre Descontado</p>
+    <nav class="bg-gradient-to-r from-blue-900 to-indigo-950 text-white p-10 shadow-2xl text-center">
+        <h1 class="text-4xl font-black tracking-tighter italic">ESTRATEGIA EN ACCIÓN</h1>
+        <p class="text-blue-300 text-sm mt-3 font-bold uppercase tracking-widest">Simulador de Valor de Empresa & Salud Financiera</p>
     </nav>
 
-    <div class="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="max-w-6xl mx-auto p-6 -mt-8 space-y-8">
         
-        <div class="card shadow-sm border-t-4 border-blue-500">
-            <h2 class="text-lg font-bold mb-4 flex items-center">📊 Generación de Valor</h2>
-            <div class="space-y-4">
-                <div>
-                    <label>EBITDA Anual ($)</label>
-                    <input type="number" id="ebitda" value="1000000" oninput="calcular()">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="card border-t-8 border-blue-600">
+                <h2 class="text-xl font-black mb-6 text-blue-900">1. OPERACIÓN <span class="badge bg-blue-100 text-blue-700 uppercase">Cash Flow</span></h2>
+                <div class="space-y-5">
+                    <div>
+                        <label>EBITDA Anual ($)</label>
+                        <input type="number" id="ebitda" value="1000000" oninput="calcular()">
+                    </div>
+                    <div>
+                        <label>Impuestos de Renta ($)</label>
+                        <input type="number" id="impuestos" value="330000" oninput="calcular()">
+                    </div>
+                    <div>
+                        <label>Inversión CAPEX ($)</label>
+                        <input type="number" id="capex" value="150000" oninput="calcular()">
+                    </div>
+                    <div>
+                        <label>Capital de Trabajo (KT) ($)</label>
+                        <input type="number" id="kt" value="50000" oninput="calcular()">
+                    </div>
                 </div>
-                <div>
-                    <label>Impuestos Operativos ($)</label>
-                    <input type="number" id="impuestos" value="330000" oninput="calcular()">
+            </div>
+
+            <div class="card border-t-8 border-emerald-500">
+                <h2 class="text-xl font-black mb-6 text-emerald-900 uppercase">2. RIESGO <span class="badge bg-emerald-100 text-emerald-700">WACC</span></h2>
+                <div class="space-y-5">
+                    <div>
+                        <label>Costo Deuda Bancaria (%)</label>
+                        <input type="number" id="costoDeuda" value="12" oninput="calcular()">
+                    </div>
+                    <div>
+                        <label>Expectativa del Socio (%)</label>
+                        <input type="number" id="costoPatrimonio" value="20" oninput="calcular()">
+                    </div>
+                    <hr class="my-4 border-slate-100">
+                    <div>
+                        <label class="text-indigo-600">Nivel de Reputación Ética</label>
+                        <select id="reputacion" onchange="calcular()" class="bg-indigo-50 border-indigo-200">
+                            <option value="0">Impecable (Confianza total)</option>
+                            <option value="0.05">Dudosa (Riesgo +5%)</option>
+                            <option value="0.15">En Crisis (Riesgo +15%)</option>
+                        </select>
+                        <p class="text-[10px] text-indigo-400 mt-2 italic font-bold">"La falta de ética destruye el valor del negocio".</p>
+                    </div>
                 </div>
-                <div>
-                    <label>Inversión en Activos (CAPEX) ($)</label>
-                    <input type="number" id="capex" value="150000" oninput="calcular()">
+            </div>
+
+            <div class="card bg-slate-900 text-white border-none flex flex-col justify-between shadow-2xl">
+                <div class="text-center space-y-8">
+                    <div>
+                        <p class="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em]">Flujo de Caja Libre (FCL)</p>
+                        <p class="text-4xl font-black text-white mt-1" id="fclDisplay">$0</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-400 text-[10px] font-black uppercase tracking-[0.2em]">Valor Estimado de Empresa</p>
+                        <p class="text-5xl font-black text-yellow-400 mt-1" id="valorEmpresa">$0</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800">
+                        <p id="diagnostico" class="text-sm font-black py-3 rounded-xl inline-block px-6"></p>
+                    </div>
                 </div>
-                <div>
-                    <label>Inversión en Capital de Trabajo (KT) ($)</label>
-                    <input type="number" id="kt" value="50000" oninput="calcular()">
+                <div class="mt-6 p-4 bg-slate-800 rounded-xl">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase">WACC (Costo de Capital):</p>
+                    <p class="text-2xl font-black text-emerald-400" id="waccDisplay">16.00%</p>
                 </div>
             </div>
         </div>
 
-        <div class="card shadow-sm border-t-4 border-green-500">
-            <h2 class="text-lg font-bold mb-4">🏦 Costo de Capital (WACC)</h2>
-            <div class="space-y-4">
-                <div>
-                    <label>Costo de Deuda Bancaria (%)</label>
-                    <input type="number" id="costoDeuda" value="12" oninput="calcular()">
+        <div class="card bg-white">
+            <h2 class="text-2xl font-black text-slate-800 mb-8 border-b-4 border-blue-100 pb-4 italic">Guía Estratégica</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
+                <div class="p-4 border border-slate-100 rounded-xl">
+                    <h3 class="font-black text-blue-700 uppercase mb-2">EBITDA vs FCL</h3>
+                    <p class="text-slate-600 leading-relaxed">El <strong>EBITDA</strong> es la utilidad operativa bruta. El <strong>FCL (Flujo de Caja Libre)</strong> es la plata real que queda tras impuestos e inversiones. Sin FCL positivo, la empresa no puede pagar deudas ni dividendos.</p>
                 </div>
-                <div>
-                    <label>Expectativa de Socio / Dueño (%)</label>
-                    <input type="number" id="costoPatrimonio" value="20" oninput="calcular()">
+                <div class="p-4 border border-slate-100 rounded-xl">
+                    <h3 class="font-black text-emerald-700 uppercase mb-2">WACC (Costo de Dinero)</h3>
+                    <p class="text-slate-600 leading-relaxed">Es el costo promedio de financiarte. Si el retorno de tu negocio no es mayor al WACC, estás destruyendo riqueza. Un WACC alto (por alto riesgo) baja el valor de tu empresa.</p>
                 </div>
-                <div class="p-4 bg-gray-100 rounded-lg mt-4">
-                    <p class="text-sm font-bold text-gray-600 uppercase">WACC Estimado:</p>
-                    <p class="text-2xl font-black text-green-600" id="waccDisplay">16.00%</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="md:col-span-2 card bg-blue-900 text-white shadow-2xl">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                <div>
-                    <p class="text-blue-200 text-xs font-bold uppercase">Flujo de Caja Libre (FCL)</p>
-                    <p class="text-3xl font-bold" id="fclDisplay">$0</p>
-                    <p class="text-[10px] opacity-70 mt-1">La "caja" real que le queda a la empresa.</p>
-                </div>
-                <div>
-                    <p class="text-blue-200 text-xs font-bold uppercase">Valor de la Empresa (Múltiplo x8)</p>
-                    <p class="text-3xl font-bold" id="valorEmpresa">$0</p>
-                    <p class="text-[10px] opacity-70 mt-1">Valoración rápida basada en perpetuidad.</p>
-                </div>
-                <div>
-                    <p class="text-blue-200 text-xs font-bold uppercase">Salud de la Caja</p>
-                    <p class="text-xl font-bold text-yellow-400" id="diagnostico">Calculando...</p>
+                <div class="p-4 border border-slate-100 rounded-xl">
+                    <h3 class="font-black text-indigo-700 uppercase mb-2">CAPEX y Capital de Trabajo</h3>
+                    <p class="text-slate-600 leading-relaxed">El <strong>CAPEX</strong> es inversión en activos (crecimiento). El <strong>Capital de Trabajo</strong> es dinero atrapado en inventarios. Gestionarlos bien es la clave para no tener crisis de liquidez.</p>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <footer class="text-center p-10 text-gray-500 text-sm">
-        <p>"El dinero acaba, la reputación no."</p>
-        <p class="mt-2 italic">Calculadora didáctica basada en conceptos de banca de inversión.</p>
+    <footer class="text-center py-16 text-slate-400">
+        <div class="mb-4">
+            <span class="bg-yellow-400 text-black px-4 py-1 font-black italic rounded text-sm uppercase shadow-sm">Vibras Positivas</span>
+        </div>
+        <p class="text-[11px] font-bold uppercase tracking-widest">Desarrollado por: Vibras Positivas</p>
+        <p class="text-[11px] mt-1 italic">Derechos de Autor Reservados &copy; 2026 | Contacto: <span class="text-slate-600">3117700431</span></p>
+        <p class="text-[10px] mt-8 opacity-60">"El dinero acaba, la reputación no." — Conceptos de Alba Luz Hoyos</p>
     </footer>
 
     <script>
         function calcular() {
-            // Obtener valores
             const ebitda = parseFloat(document.getElementById('ebitda').value) || 0;
             const impuestos = parseFloat(document.getElementById('impuestos').value) || 0;
             const capex = parseFloat(document.getElementById('capex').value) || 0;
             const kt = parseFloat(document.getElementById('kt').value) || 0;
             
-            const ke = parseFloat(document.getElementById('costoPatrimonio').value) / 100;
-            const kd = parseFloat(document.getElementById('costoDeuda').value) / 100;
+            const ke = (parseFloat(document.getElementById('costoPatrimonio').value) / 100);
+            const kd = (parseFloat(document.getElementById('costoDeuda').value) / 100);
+            const riesgoRep = parseFloat(document.getElementById('reputacion').value);
 
-            // 1. Calcular Flujo de Caja Libre (FCL)
+            // Flujo de Caja Libre
             const fcl = ebitda - impuestos - capex - kt;
             document.getElementById('fclDisplay').innerText = '$' + fcl.toLocaleString();
 
-            // 2. Calcular WACC (Simplificado 50/50 deuda y patrimonio)
-            const wacc = (ke * 0.5) + (kd * 0.5);
+            // WACC Ajustado (50/50 Deuda-Patrimonio + Riesgo Reputación)
+            let wacc = (ke * 0.5) + (kd * 0.5);
+            wacc = wacc + riesgoRep; 
+            
             document.getElementById('waccDisplay').innerText = (wacc * 100).toFixed(2) + '%';
 
-            // 3. Valoración rápida (FCL / WACC) - Perpetuidad simple
+            // Valoración (Perpetuidad simple FCL / WACC)
             const valor = wacc > 0 ? (fcl / wacc) : 0;
             document.getElementById('valorEmpresa').innerText = '$' + Math.round(valor).toLocaleString();
 
-            // 4. Diagnóstico
             const diag = document.getElementById('diagnostico');
             if (fcl <= 0) {
-                diag.innerText = "🚨 ALERTA: DESTRUCCIÓN DE CAJA";
-                diag.className = "text-xl font-bold text-red-400";
-            } else if (fcl < (ebitda * 0.1)) {
-                diag.innerText = "⚠️ CAJA APRETADA";
-                diag.className = "text-xl font-bold text-yellow-400";
+                diag.innerText = "🚨 DESTRUCCIÓN DE VALOR";
+                diag.className = "text-sm font-black px-6 py-2 rounded-xl bg-red-600 text-white uppercase";
+            } else if (riesgoRep > 0) {
+                diag.innerText = "📉 VALOR CASTIGADO POR RIESGO";
+                diag.className = "text-sm font-black px-6 py-2 rounded-xl bg-indigo-600 text-white uppercase";
             } else {
                 diag.innerText = "✅ OPERACIÓN SALUDABLE";
-                diag.className = "text-xl font-bold text-green-400";
+                diag.className = "text-sm font-black px-6 py-2 rounded-xl bg-emerald-600 text-white uppercase";
             }
         }
-
-        // Ejecutar al cargar
         window.onload = calcular;
     </script>
 </body>
